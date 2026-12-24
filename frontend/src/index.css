@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/overpass";
+
+@theme inline {
+  --font-sans: "Overpass Variable", system-ui, sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --color-background: var(--panel);
+  --color-foreground: var(--ink);
+  --color-popover: var(--panel);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--taxi);
+  --color-primary-foreground: var(--ink);
+  --color-secondary: var(--wash);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--track);
+  --color-muted-foreground: var(--ink-soft);
+  --color-accent: var(--wash);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--stop);
+  --color-border: var(--line);
+  --color-input: var(--line-strong);
+  --color-ring: var(--sign);
+  --color-grass: var(--grass);
+  --color-asphalt: var(--asphalt);
+  --color-asphalt-deep: var(--asphalt-deep);
+  --color-taxi: var(--taxi);
+  --color-taxi-wash: var(--taxi-wash);
+  --color-sign: var(--sign);
+  --color-go: var(--go);
+  --color-caution: var(--caution);
+  --color-stop: var(--stop);
+  --color-wash: var(--wash);
+  --color-frontier: var(--frontier);
+  --color-explored: var(--explored);
+  --color-slot-free: var(--slot-free);
+}
+
+:root {
+  color-scheme: light;
+  --grass: #93c83e;
+  --grass-deep: #7fb42f;
+  --asphalt: #3a404b;
+  --asphalt-deep: #2b303a;
+  --asphalt-light: #4a515e;
+  --kerb: #8a8d95;
+  --paint: #ffffff;
+  --taxi: #ffd62e;
+  --taxi-wash: #fff6cf;
+  --sign: #1763d6;
+  --panel: #ffffff;
+  --ink: #262b34;
+  --ink-soft: #5b6270;
+  --line: #dfe2e7;
+  --line-strong: #8d94a1;
+  --track: #e6e8ec;
+  --wash: #f1f3f6;
+  --go: #1d7f3a;
+  --caution: #a85f00;
+  --stop: #c9283c;
+  --explored: #4f93f0;
+  --frontier: #ffb52e;
+  --slot-free: #6fe07f;
+  --robot-1: #2fd3ff;
+  --robot-2: #ff6b7e;
+  --robot-3: #ffd62e;
+  --robot-4: #b79bff;
+  --robot-5: #6fe07f;
+  --robot-6: #ff9b4a;
+  --robot-7: #ff9ad5;
+  --robot-8: #d8dee8;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-grass font-sans text-foreground;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--sign);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes cell-in {
+  from {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+}
+
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes pin-bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes robot-pulse {
+  from {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes conflict-flash {
+  50% {
+    fill-opacity: 0.08;
+    stroke-opacity: 0.4;
+  }
+}
+
+@keyframes hazard-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes walk-sway {
+  50% {
+    transform: scaleX(-0.4);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+}
+
+@layer utilities {
+  .animate-cell-in {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cell-in 180ms ease-out;
+  }
+
+  .animate-route-flow {
+    animation: route-flow 1.1s linear infinite;
+  }
+
+  .animate-pin-bob {
+    animation: pin-bob 1.6s ease-in-out infinite;
+  }
+
+  .animate-robot-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: robot-pulse 1.6s ease-out infinite;
+  }
+
+  .animate-conflict {
+    animation: conflict-flash 0.7s ease-in-out infinite;
+  }
+
+  .animate-hazard-blink {
+    animation: hazard-blink 1s steps(2, end) infinite;
+  }
+
+  .animate-walk-sway {
+    animation: walk-sway 0.9s ease-in-out infinite;
+  }
+
+  .animate-pop-in {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pop-in 260ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-cell-in,
+    .animate-route-flow,
+    .animate-pin-bob,
+    .animate-robot-pulse,
+    .animate-conflict,
+    .animate-hazard-blink,
+    .animate-walk-sway,
+    .animate-pop-in {
+      animation: none;
+    }
+  }
+}
